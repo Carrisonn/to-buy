@@ -1,0 +1,106 @@
+:root {
+  --text-size: 2rem;
+  color-scheme: light dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  height: 100dvh;
+  text-wrap: balance;
+}
+
+main {
+  width: min(90%, 120rem);
+  height: 100%;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: var(--text-size);
+}
+
+p {
+  font-size: var(--text-size)
+}
+
+.container {
+  height: 100%;
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+form {
+  display: flex;
+  gap: 2rem;
+}
+
+input {
+  padding: 1rem;
+  border: none;
+  border-radius: .5rem;
+  font-size: var(--text-size);
+  background-color: #cccccc;
+  color: #000000;
+
+  &:focus {
+    outline: none;
+  }
+
+}
+
+button {
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  background-color: #663399;
+  border-radius: .5rem;
+}
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #cccccc;
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+.empty_list {
+  text-align: center;
+  color: black;
+}
+
+.container_product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #3f047e;
+  box-shadow: 2px 2px 5px 2px #663399;
+  border-radius: .5rem;
+
+  button {
+    font-size: 1.8rem;
+    background-color: #f03838;
+    padding: .5rem 1rem;
+  }
+}
