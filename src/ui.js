@@ -21,10 +21,7 @@ export function renderList() {
     deleteButton.classList.add('delete_button')
     deleteButton.setAttribute('type', 'button')
     deleteButton.innerHTML = deleteSVG
-    deleteButton.addEventListener('click', () => {
-      handleDelete(id)
-      renderList()
-    })
+    deleteButton.addEventListener('click', () => handleDelete(id))
 
     containerProduct.append(productName, deleteButton)
     $list.append(containerProduct)
