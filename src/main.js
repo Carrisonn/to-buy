@@ -1,4 +1,4 @@
 import './style.css'
-import { setUp } from './functions.js'
+import { setUp } from './app.js'
 
 setUp()
