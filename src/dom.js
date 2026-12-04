@@ -2,7 +2,7 @@ export const $form = document.querySelector('form')
 export const $list = document.querySelector('.list')
 export const $productCounter = document.querySelector('.product_counter')
 
-export const emptyListHTML = '<p class="empty_list">No hay nada listado</p>'
+export const emptyListHTML = '<p class="empty_list">Nada que comprar</p>'
 
 export const deleteSVG = `
   <svg width="24px" height="24px" viewBox="0 0 1024 1024" fill="#000000">
