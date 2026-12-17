@@ -1,13 +1,30 @@
-import { $form, $list, $productCounter, deleteSVG, emptyListHTML } from './dom.js'
+import { saveProducts, getProducts } from './storage.js'
+import { renderList, formatProduct, setUpEvents } from './dom.js'
 
 export function setUp() {
-  const products = getProducts()
+  const { products } = useState()
 
-  $form.addEventListener('submit', handleSubmit)
+  setUpEvents()
   renderList(products)
 }
 
-function handleSubmit(event) {
+function useState() {
+  let products = getProducts()
+
+  function setProducts(newState) {
+    products = sortProducts(newState)
+
+    saveProducts(products)
+    renderList(products)
+  }
+
+  return {
+    products,
+    setProducts
+  }
+}
+
+export function handleSubmit(event) {
   event.preventDefault()
   const { target } = event
 
@@ -23,75 +40,19 @@ function handleSubmit(event) {
 }
 
 function addProduct(product) {
-  const products = getProducts()
+  const { products, setProducts } = useState()
   const newProducts = [...products, product]
 
-  saveProducts(newProducts)
-  renderList(newProducts)
+  setProducts(newProducts)
 }
 
-function deleteProduct(id) {
-  const products = getProducts()
-  const filteredProducts = products.filter(product => product.id !== id)
+export function deleteProduct(id) {
+  const { products, setProducts } = useState()
+  const newProducts = products.filter(product => product.id !== id)
 
-  saveProducts(filteredProducts)
-  renderList(filteredProducts)
+  setProducts(newProducts)
 }
 
-function renderList(products) {
-  setProductsQuantity(products)
-
-  if (isEmptyList(products)) return $list.setHTMLUnsafe(emptyListHTML)
-
-  cleanList()
-
-  for (const { id, product } of products) {
-    createProductCard(id, product)
-  }
-}
-
-
-
-function getProducts() {
-  return JSON.parse(localStorage.getItem('Products')) ?? []
-}
-
-function saveProducts(products) {
-  localStorage.setItem('Products', JSON.stringify(products))
-}
-
-function setProductsQuantity(products) {
-  $productCounter.textContent = products.length
-}
-
-function isEmptyList(products) {
-  return products.length === 0
-}
-
-function cleanList() {
-  while ($list.firstChild) {
-    $list.removeChild($list.firstChild)
-  }
-}
-
-function formatProduct(product) {
-  return product.slice(0, 1).toUpperCase() + product.slice(1)
-}
-
-function createProductCard(id, product) {
-  const containerProduct = document.createElement('div')
-  containerProduct.classList.add('container_product')
-
-  const productName = document.createElement('p')
-  productName.classList.add('product')
-  productName.textContent = product
-
-  const deleteButton = document.createElement('button')
-  deleteButton.classList.add('delete_button')
-  deleteButton.setAttribute('type', 'button')
-  deleteButton.setHTMLUnsafe(deleteSVG)
-  deleteButton.addEventListener('click', () => deleteProduct(id))
-
-  containerProduct.append(productName, deleteButton)
-  $list.append(containerProduct)
+function sortProducts(array) {
+  return array.toSorted((a, b) => a.product.localeCompare(b.product, 'es'))
 }
