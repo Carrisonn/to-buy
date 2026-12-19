@@ -1,27 +1,18 @@
 import { saveProducts, getProducts } from './storage.js'
 import { renderList, formatProduct, setUpEvents } from './dom.js'
 
-export function setUp() {
-  const { products } = useState()
+let products = getProducts()
 
+export function setUp() {
   setUpEvents()
   renderList(products)
 }
 
-function useState() {
-  let products = getProducts()
+function setProducts(newState) {
+  products = sortProducts(newState)
 
-  function setProducts(newState) {
-    products = sortProducts(newState)
-
-    saveProducts(products)
-    renderList(products)
-  }
-
-  return {
-    products,
-    setProducts
-  }
+  saveProducts(products)
+  renderList(products)
 }
 
 export function handleSubmit(event) {
@@ -39,15 +30,21 @@ export function handleSubmit(event) {
   target.reset()
 }
 
+export function handleSearch({ target }) {
+  const filteredProducts = products.filter(({ product }) => {
+    return product.toLowerCase().includes(target.value.toLowerCase().trim())
+  })
+
+  renderList(filteredProducts)
+}
+
 function addProduct(product) {
-  const { products, setProducts } = useState()
   const newProducts = [...products, product]
 
   setProducts(newProducts)
 }
 
 export function deleteProduct(id) {
-  const { products, setProducts } = useState()
   const newProducts = products.filter(product => product.id !== id)
 
   setProducts(newProducts)
