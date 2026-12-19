@@ -1,4 +1,4 @@
-import { handleSubmit, deleteProduct } from './app.js'
+import { handleSubmit, handleSearch, deleteProduct } from './app.js'
 
 export const $ = domElement => document.querySelector(domElement)
 
@@ -16,6 +16,7 @@ export function renderList(products) {
 
 export function setUpEvents() {
   $('form').addEventListener('submit', handleSubmit)
+  $('input[name="search"]').addEventListener('input', handleSearch)
 }
 
 function setTotalProducts(products) {
@@ -27,8 +28,9 @@ function isEmptyList(products) {
 }
 
 function cleanList() {
-  while ($('.list').firstChild) {
-    $('.list').removeChild($('.list').firstChild)
+  const list = $('.list')
+  while (list.firstChild) {
+    list.removeChild(list.firstChild)
   }
 }
 
@@ -54,7 +56,7 @@ function createProductCard(id, product) {
   $('.list').append(containerProduct)
 }
 
-export const emptyListHTML = '<p class="empty_list">No hay nada apuntado</p>'
+export const emptyListHTML = '<p class="empty_list">Nada que mostrar</p>'
 
 export const deleteSVG = `
 <svg width="24px" height="24px" viewBox="0 0 1024 1024" fill="#000000">
